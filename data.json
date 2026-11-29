@@ -1,35 +1,34 @@
 {
  "startDate": "2026-12-01",
  "hintEveryDays": 3,
- "introTitle": "Eine Nachricht für dich",
+ "introTitle": "Liebe Lisa!",
  "intro": [
-  "Hier kommt deine Einleitung. Schreib hier deinen eigenen Text hin.",
-  "Zum Beispiel: Warum es dieses Rätsel gibt und was am Ende auf sie wartet."
+  "Erstmals frohe vor Weihnachtszeit!\nDu wunderst dich womöglich gerade, was ich vor habe…\nTut mir leid, aber du bekommst dieses Jahr keinen Adventskalender, stattdessen vordere ich dich zu einer kleinen Schnitzeljagd heraus!",
+  "Du bekommst von mir im laufe der Weihnachtszeit 3 Rätsel, jedes dieser 3 Rätsel wird, wenn korrekt gelöst zu einem code führen, welcher anschließend auf der Website eingelöst werden kann. Die Rätsel haben einen Informationstechnischen Hintergrund, sind trotzdem natürlich für jeden lösbar. Trotzdem sind sie nicht trivial (hoffentlich). falls du bei einem Rätsel nicht vorankommst, lohnt sich ein Blick auf die Website, diese enthüllt Hinweise von Zeit zu Zeit.",
+  "Viel Erfolg!"
  ],
- "rulesTitle": "Die Regeln",
+ "rulesTitle": "Rules:",
  "rules": [
-  "Es gibt drei Rätsel. Jedes versteckt einen Code.",
-  "Gib einen gefundenen Code oben ein. Die Reihenfolge ist egal.",
-  "Alle paar Tage darfst du einen Hinweis anfordern – und selbst wählen, für welches Rätsel.",
-  "Aufgedeckte Hinweise bleiben sichtbar und lassen sich nicht zurücknehmen.",
-  "Groß- und Kleinschreibung ist beim Code egal."
+  "Internetrecherche ist erlaubt, dass verwenden von KI jedoch nicht, auch nicht deinen best buddy GPT.",
+  "Aufgrund deiner Prüfung bekommst du die verlängerte Deadline bis zum 31.12 um 23:59 Uhr",
+  "Nach Ablauf der Deadline werden keine Codes mehr akzeptiert!"
  ],
  "puzzles": [
   {
    "id": "p1",
    "active": true,
-   "title": "Der erste Brief",
-   "teaser": "Ein kurzer Satz über das Rätsel.",
+   "title": "The Beginning",
+   "teaser": "Das ist der Geburtstag deiner Reise, mögest du immer am rechten Wege gehen.",
    "hints": [
-    "Hinweis 1 zu Rätsel 1",
-    "Hinweis 2 zu Rätsel 1",
-    "Hinweis 3 zu Rätsel 1"
+    "Alle Wege führen nach Rom",
+    "Denk ein paar Schritte weiter",
+    "zirm, zmhm, zmgm"
    ],
-   "codeHash": "5fdf3f24010f492e48fb44491008578552c61cce972384496790538efd7047b3",
+   "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "e5bxwU0uQC5tJWTLH+i6Xg==",
-    "iv": "xPRlQZosC8E/KOok",
-    "ct": "Evo30w+18evnpbB5sRQGnSi0qLCdXF/1QTE/F61ruGgtSIMXUhyqpU4BfL2BLUTR+GNjBpMjXsIM+LkwEZKdBZ5CAlkf/yrUtK8nvqM="
+    "salt": "wwSo32m14VDEqizBh3Dk0Q==",
+    "iv": "Gp5g/pgIbYUaWFjy",
+    "ct": "b6F4mis/uYWHr+QJZZqG69TaZ4H1yyRMoJD8Q8CR8n2huca0cqWt/ccEBTrKb+r4cwucQof/85F/EWUpGOs8brd1UQZQdV5lq/BymIe8Z9HT9k+9Gpt9zFeD1UAw4B+i7lbt3Z8xX5gk1Z+D6ChhPS4kDLgkZPGxrH8+OW9rYMsljYfISV6A+AYvnx7o1MFUhGnu/84="
    }
   },
   {
