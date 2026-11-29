@@ -22,7 +22,7 @@ function draw(){
   add(g, "rt", "Titel der Regeln", A.rulesTitle); add(g, "rules", "Regeln (eine pro Zeile)", A.rules.join("\n"), 6); root.append(g);
   A.puzzles.forEach((p, i) => { const fs = el("fieldset"); fs.append(el("legend", null, "Rätsel " + (i + 1) + " (ID " + p.id + ")"));
     chk(fs, "a" + i, "Freigeschaltet (sonst verschwommen und ohne Inhalt in data.json)", p.active);
-    add(fs, "t" + i, "Titel", p.title); add(fs, "s" + i, "Kurzbeschreibung", p.teaser); add(fs, "c" + i, "Gültiger Code (mind. 6 Zeichen; bei gelösten Rätseln nie ändern)", p.code);
+    add(fs, "t" + i, "Titel", p.title); add(fs, "s" + i, "Kurzbeschreibung", p.teaser); add(fs, "c" + i, "Gültiger Code (frei wählbar; bei gelösten Rätseln nie ändern)", p.code);
     add(fs, "rt" + i, "Belohnung: Überschrift", p.rewardTitle); add(fs, "rx" + i, "Belohnung: Text", p.rewardText, 3); add(fs, "h" + i, "Hinweise (einer pro Zeile)", p.hints.join("\n"), 4); root.append(fs); });
   function collect(){ return { startDate:F.start.value.trim(), hintEveryDays:Math.max(1, parseInt(F.every.value, 10) || 3), introTitle:F.it.value, intro:paras(F.intro.value), rulesTitle:F.rt.value, rules:lines(F.rules.value),
     puzzles:A.puzzles.map((p, i) => ({ id:p.id, active:F["a" + i].checked, title:F["t" + i].value, teaser:F["s" + i].value, code:F["c" + i].value.trim(), rewardTitle:F["rt" + i].value, rewardText:F["rx" + i].value, hints:lines(F["h" + i].value) })) }; }
@@ -31,7 +31,7 @@ function draw(){
   mk("Entwurf speichern", () => { A = collect(); localStorage.setItem(DKEY, JSON.stringify(A)); msg.className = "sub ok"; msg.textContent = "Entwurf gespeichert."; });
   mk("data.json erzeugen und herunterladen", async () => { A = collect(); localStorage.setItem(DKEY, JSON.stringify(A)); msg.className = "sub err";
     const pz = []; for (const p of A.puzzles) { if (!p.active) { pz.push({ id:p.id, active:false }); continue; }
-      const c = norm(p.code); if (c.length < 6) { msg.textContent = "Rätsel " + p.id + ": Der Code braucht mindestens 6 Zeichen (ohne Leerzeichen/Bindestriche)."; return; }
+      const c = norm(p.code); if (!c) { msg.textContent = "Rätsel " + p.id + ": Es fehlt ein Code (Leerzeichen, Bindestriche und Unterstriche zählen beim Prüfen nicht mit)."; return; }
       pz.push({ id:p.id, active:true, title:p.title, teaser:p.teaser, hints:p.hints, codeHash:await sha(c), reward:await encrypt(c, { title:p.rewardTitle, text:p.rewardText }) }); }
     const { startDate, hintEveryDays, introTitle, intro, rulesTitle, rules } = A; download("data.json", JSON.stringify({ startDate, hintEveryDays, introTitle, intro, rulesTitle, rules, puzzles:pz }, null, 1));
     msg.className = "sub ok"; msg.textContent = "data.json heruntergeladen. Lade sie jetzt bei GitHub hoch (ersetzt die alte Datei)."; }, "primary");
@@ -39,6 +39,25 @@ function draw(){
   const imp = el("input"); imp.type = "file"; imp.accept = "application/json"; imp.hidden = true;
   imp.addEventListener("change", async () => { try { A = JSON.parse(await imp.files[0].text()); localStorage.setItem(DKEY, JSON.stringify(A)); draw(); } catch(e){ msg.className = "sub err"; msg.textContent = "Backup konnte nicht gelesen werden."; } });
   mk("Backup importieren", () => imp.click()); root.append(bar, imp, msg);
+  const rs = el("fieldset"); rs.append(el("legend", null, "Fortschritt zurücksetzen (nur dieser Browser)"));
+  rs.append(el("p", "teaser", "Betrifft nur den Fortschritt, der unter dieser Adresse gespeichert ist: " + location.origin + ". Ihr Fortschritt auf ihrem Gerät bleibt unberührt."));
+  const rb = el("div", "bar"); rs.append(rb);
+  function resetP(id){ const K = "weihnachtsraetsel-v1";
+    try { if (!id) localStorage.removeItem(K); else { const S = JSON.parse(localStorage.getItem(K)) || {}; ["solved", "codes", "hints"].forEach(k => { if (S[k]) delete S[k][id]; }); localStorage.setItem(K, JSON.stringify(S)); } } catch(e){}
+    msg.className = "sub ok"; msg.textContent = id ? "Rätsel " + id + " zurückgesetzt (gelöst-Status, Code und Hinweise)." : "Alles zurückgesetzt, inklusive Einleitung und Regeln."; }
+  const rbtn = (t, id) => { const b = el("button", null, t); b.type = "button"; b.addEventListener("click", () => resetP(id)); rb.append(b); };
+  rbtn("Alles zurücksetzen", null); A.puzzles.forEach(p => rbtn("Nur " + p.id + " zurücksetzen", p.id)); root.append(rs);
 }
-draw();
+const PW = "Button2004!";
+function gate(){
+  let ok = false; try { ok = sessionStorage.getItem("xmas-admin-ok") === "1"; } catch(e){}
+  if (ok) return draw();
+  const root = $("app"); root.replaceChildren(); root.append(el("h1", null, "Admin"));
+  const f = el("form"), i = el("input"), b = el("button", "primary", "Öffnen"), m = el("p", "err");
+  i.type = "password"; i.placeholder = "Passwort"; i.setAttribute("aria-label", "Passwort"); i.style.cssText = "flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:#0d1430;color:var(--text)";
+  b.type = "submit"; f.append(i, b); root.append(f, m);
+  f.addEventListener("submit", e => { e.preventDefault(); if (i.value === PW) { try { sessionStorage.setItem("xmas-admin-ok", "1"); } catch(err){} draw(); } else { m.textContent = "Falsches Passwort."; i.value = ""; } });
+  i.focus();
+}
+gate();
 </script></body></html>
