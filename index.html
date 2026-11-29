@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap"><link rel="stylesheet" href="style.css"></head><body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <main><h1>Das Weihnachtsrätsel</h1>
-<p class="sub">Drei versiegelte Briefe. Drei Codes. Drei Überraschungen.</p>
+<p class="sub">Drei verschlüsselte Rätsel. Drei Codes. Drei Überraschungen.</p>
 <div class="bar"><button id="btnIntro" type="button">Einleitung lesen</button><button id="btnRules" type="button">Regeln ansehen</button></div>
 <form id="codeForm" autocomplete="off"><input id="codeInput" type="text" placeholder="Code eingeben" aria-label="Code eingeben" autocapitalize="characters" spellcheck="false"><button class="primary" type="submit">Code prüfen</button></form>
 <p id="msg" role="status" aria-live="polite"></p><p class="tokens" id="tokens"></p><section id="puzzles"></section></main>
@@ -32,8 +32,8 @@ function tokenText(){ const free = freeHints(), days = Math.max(1, Math.ceil((st
 function render(){
   $("tokens").replaceChildren(tokenText()); const box = $("puzzles"); box.replaceChildren();
   D.puzzles.forEach((p, i) => {
-    if (!p.active) { const c = el("article", "puzzle locked"); c.setAttribute("aria-label", "Noch versiegelter Brief");
-      c.append(el("div", "seal", "?"), el("h2", null, "Noch versiegelt"), el("p", "teaser", "Dieser Brief wird später für dich geöffnet. Hab noch etwas Geduld.")); box.append(c); return; }
+    if (!p.active) { const c = el("article", "puzzle locked"); c.setAttribute("aria-label", "Noch versiegeltes Rätsel");
+      c.append(el("div", "seal", "?"), el("h2", null, "Noch versiegelt"), el("p", "teaser", "Dieses Rätsel wird später für dich geöffnet. Hab noch etwas Geduld.")); box.append(c); return; }
     const done = !!S.solved[p.id], card = el("article", "puzzle" + (done ? " done" : "")); card.id = "card-" + p.id;
     card.append(el("div", "seal", done ? "✓" : ["I","II","III"][i] || String(i + 1)), el("h2", null, p.title), el("p", "teaser", p.teaser));
     const shown = S.hints[p.id] || 0; for (let k = 0; k < shown && k < p.hints.length; k++) card.append(el("p", "hint", p.hints[k]));
@@ -61,8 +61,8 @@ $("codeForm").addEventListener("submit", async e => {
   if (!v) return bad("Gib zuerst einen Code ein.");
   const h = await sha(v), p = D.puzzles.find(q => q.active && q.codeHash === h);
   report({ type:"attempt", input:input.value, ok:!!p, puzzleId:p ? p.id : "" });
-  if (!p) return bad("Dieser Code passt zu keinem geöffneten Brief. Prüfe die Schreibweise oder entschlüssele noch einmal.");
-  if (S.solved[p.id] && S.codes[p.id]) { msg.textContent = "Diesen Brief hast du schon geöffnet. Die Belohnung steht in seiner Karte."; return; }
+  if (!p) return bad("Dieser Code passt zu keinem geöffneten Rätsel. Prüfe die Schreibweise oder entschlüssele noch einmal.");
+  if (S.solved[p.id] && S.codes[p.id]) { msg.textContent = "Dieses Rätsel hast du schon geöffnet. Die Belohnung steht in seiner Karte."; return; }
   let r; try { r = await decrypt(v, p.reward); } catch(err){ return bad("Da ist etwas schiefgelaufen. Sag Benjamin Bescheid."); }
   S.solved[p.id] = S.solved[p.id] || Date.now(); S.codes[p.id] = v; save(); input.value = "";
   msg.textContent = "Der Code stimmt. Das Siegel bricht."; msg.classList.add("good"); render(); showReward(p, r);
