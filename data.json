@@ -26,27 +26,14 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "2c6FI7Rq1jVFI9vnGuFNug==",
-    "iv": "qcKJWslBcT5Zozhq",
-    "ct": "8d2NluTO0a/7QyZx3OicC1VwWWVSAEoCofRW9t1PREB0Gun/7lq0midl4sOXHt1E0tDA5ApKFe8sUOsVe8CwbBI1D1USq8MrYw9N1EP0+iUT9XOuS+v1TYLZDlhj/w5qX8FhP10q0pCeeXTS/hZosMyOu8JTIXK4fEnJRPLrmvZj0x/iJZYZk2twkwwJNVs2Mr52vHYUMMAPcX7TPoFbzLt9Cm9sDvDJHnukx7UBHY+1QF7hfBdOzURdyWdHRQ=="
+    "salt": "IQTWRq69cUGKb2m8KD3+vw==",
+    "iv": "JoGCoxvRz2Sv4DnW",
+    "ct": "uZ/PR9pfHB6XizEsrjhAjJUgI7TyHdrLrj2IAQMIJGIOfchZ/BY8Baj91BUqPNQJmRBNKAaU80Q1IXoXMoTw+jBoNV6qzLvJZ6qAxq5HKUN2tSCkOGghs0m3TQ6R35ab3mcyso09b7WcT7AnO/zsYe/7hTPl3Bzgf0kFD5RhiwBEW5XY2Qs4sv+Fmx9/r37sZQO+c7pY8mfNyN8PDwHhIQ3mtmQqAW4QHSIM00qLX4fyejQcSHylF4gDScuHqg=="
    }
   },
   {
    "id": "p2",
-   "active": true,
-   "title": "Brief 2",
-   "teaser": "Kurzer Satz zum Rätsel.",
-   "hints": [
-    "Hinweis 1",
-    "Hinweis 2",
-    "Hinweis 3"
-   ],
-   "codeHash": "0f957f18071aba5b358d604969db5d2b1ee76091f2a0f6188d9e6c2bf57d34ba",
-   "reward": {
-    "salt": "J80Vq4D3sMCTdOku8kzyZA==",
-    "iv": "wYEor6QwcXCjTl5a",
-    "ct": "eEsx3gI/xMZi49wtMW5TPo4HixRFc5HbEqfD2/rPcbENmbseKptr76bDXweBTSa942SNM0wmHphxIkNmuWvHGehD826kGHru4MeoGKw="
-   }
+   "active": false
   },
   {
    "id": "p3",
