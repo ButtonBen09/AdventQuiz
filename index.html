@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Das Weihnachtsrätsel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main><h1>Das Weihnachtsrätsel</h1>
+<p class="sub">Drei versiegelte Briefe. Drei Codes. Drei Überraschungen.</p>
+<div class="bar"><button id="btnIntro" type="button">Einleitung lesen</button><button id="btnRules" type="button">Regeln ansehen</button></div>
+<form id="codeForm" autocomplete="off"><input id="codeInput" type="text" placeholder="Code eingeben" aria-label="Code eingeben" autocapitalize="characters" spellcheck="false"><button class="primary" type="submit">Code prüfen</button></form>
+<p id="msg" role="status" aria-live="polite"></p><p class="tokens" id="tokens"></p><section id="puzzles"></section></main>
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<script src="lib.js"></script>
+<script>
+const KEY = "weihnachtsraetsel-v1", DAY = 864e5; /* KEY und Rätsel-IDs nie ändern: sonst geht ihr Fortschritt verloren */
+const fresh = () => ({ seenIntro:false, acceptedRules:false, solved:{}, hints:{}, codes:{} });
+let D, mem = null, S;
+function load(){ try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch(e){} return mem || {}; }
+function save(){ mem = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+S = Object.assign(fresh(), load());
+if (location.hash === "#reset") { try { localStorage.removeItem(KEY); } catch(e){} S = fresh(); mem = null; history.replaceState(null, "", location.pathname); }
+const startMs = () => new Date(D.startDate + "T00:00:00").getTime();
+const earned = () => Date.now() < startMs() ? 0 : Math.floor((Date.now() - startMs()) / (D.hintEveryDays * DAY)) + 1;
+const freeHints = () => Math.max(0, earned() - Object.values(S.hints).reduce((a, b) => a + b, 0));
+function tokenText(){ const free = freeHints(), days = Math.max(1, Math.ceil((startMs() + earned() * D.hintEveryDays * DAY - Date.now()) / DAY)), t = el("span");
+  t.append("Freie Hinweise: ", el("b", null, String(free)));
+  t.append(free > 0 ? ". Wähle ein freigeschaltetes Rätsel, für das du einen aufdecken möchtest." : ". Der nächste Hinweis kommt in " + days + (days === 1 ? " Tag." : " Tagen.")); return t; }
+function render(){
+  $("tokens").replaceChildren(tokenText()); const box = $("puzzles"); box.replaceChildren();
+  D.puzzles.forEach((p, i) => {
+    if (!p.active) { const c = el("article", "puzzle locked"); c.setAttribute("aria-label", "Noch versiegelter Brief");
+      c.append(el("div", "seal", "?"), el("h2", null, "Noch versiegelt"), el("p", "teaser", "Dieser Brief wird später für dich geöffnet. Hab noch etwas Geduld.")); box.append(c); return; }
+    const done = !!S.solved[p.id], card = el("article", "puzzle" + (done ? " done" : "")); card.id = "card-" + p.id;
+    card.append(el("div", "seal", done ? "✓" : ["I","II","III"][i] || String(i + 1)), el("h2", null, p.title), el("p", "teaser", p.teaser));
+    const shown = S.hints[p.id] || 0; for (let k = 0; k < shown && k < p.hints.length; k++) card.append(el("p", "hint", p.hints[k]));
+    if (done) { const r = el("div", "reward"); card.append(r);
+      decrypt(S.codes[p.id], p.reward).then(x => r.append(el("strong", null, x.title), el("span", null, x.text))).catch(() => r.append(el("span", null, "Die Belohnung konnte nicht geladen werden."))); }
+    else { const left = p.hints.length - shown, b = el("button", null, left > 0 ? "Hinweis aufdecken" : "Keine Hinweise mehr"); b.type = "button"; b.disabled = left <= 0 || freeHints() <= 0;
+      b.addEventListener("click", () => { if (freeHints() <= 0 || (S.hints[p.id] || 0) >= p.hints.length) return; S.hints[p.id] = (S.hints[p.id] || 0) + 1; save(); render(); }); card.append(b); }
+    box.append(card);
+  });
+}
+function openModal(build){ const m = $("modal"); m.replaceChildren(); build(m); $("overlay").classList.add("open"); const b = m.querySelector("button.primary"); if (b) b.focus(); }
+const closeModal = () => $("overlay").classList.remove("open");
+function actions(m, label, fn, disabled){ const a = el("div", "actions"), b = el("button", "primary", label); b.type = "button"; b.disabled = !!disabled; b.addEventListener("click", fn); a.append(b); m.append(a); return b; }
+function showIntro(){ openModal(m => { m.append(el("h2", null, D.introTitle)); D.intro.forEach(t => m.append(el("p", null, t)));
+  actions(m, S.seenIntro ? "Schließen" : "Weiter", () => { const first = !S.seenIntro; S.seenIntro = true; save(); if (first && !S.acceptedRules) showRules(); else closeModal(); }); }); }
+function showRules(){ openModal(m => { m.append(el("h2", null, D.rulesTitle)); const ul = el("ul"); D.rules.forEach(t => ul.append(el("li", null, t))); m.append(ul);
+  if (S.acceptedRules) { actions(m, "Schließen", closeModal); return; }
+  const lab = el("label"), cb = el("input"); cb.type = "checkbox"; lab.append(cb, "Ich habe die Regeln verstanden."); m.append(lab);
+  const b = actions(m, "Los geht’s", () => { S.acceptedRules = true; save(); closeModal(); }, true); cb.addEventListener("change", () => { b.disabled = !cb.checked; }); }); }
+function showReward(p, r){ openModal(m => { m.append(el("h2", null, "Rätsel gelöst!"), el("p", null, p.title + " ist geöffnet."), el("p", null, r.title + ": " + r.text));
+  actions(m, "Weiter", () => { closeModal(); const c = $("card-" + p.id); if (c) c.scrollIntoView({ behavior:"smooth", block:"center" }); }); }); }
+$("codeForm").addEventListener("submit", async e => {
+  e.preventDefault(); const input = $("codeInput"), msg = $("msg"), v = norm(input.value); msg.className = "";
+  const bad = t => { msg.textContent = t; msg.classList.add("bad"); };
+  if (!v) return bad("Gib zuerst einen Code ein.");
+  const h = await sha(v), p = D.puzzles.find(q => q.active && q.codeHash === h);
+  if (!p) return bad("Dieser Code passt zu keinem geöffneten Brief. Prüfe die Schreibweise oder entschlüssele noch einmal.");
+  if (S.solved[p.id]) { msg.textContent = "Diesen Brief hast du schon geöffnet. Die Belohnung steht in seiner Karte."; return; }
+  let r; try { r = await decrypt(v, p.reward); } catch(err){ return bad("Da ist etwas schiefgelaufen. Sag Benjamin Bescheid."); }
+  S.solved[p.id] = true; S.codes[p.id] = v; save(); input.value = "";
+  msg.textContent = "Der Code stimmt. Das Siegel bricht."; msg.classList.add("good"); render(); showReward(p, r);
+});
+$("btnIntro").addEventListener("click", showIntro); $("btnRules").addEventListener("click", showRules);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && S.seenIntro && S.acceptedRules) closeModal(); });
+(function(){ if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("snow"), x = c.getContext("2d"), f = []; let w, h; function rs(){ w = c.width = innerWidth; h = c.height = innerHeight; } rs(); addEventListener("resize", rs);
+  for (let i = 0; i < 70; i++) f.push({ x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*2+.7, s:Math.random()*.6+.3, d:Math.random()*6 });
+  (function t(){ x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.7)"; for (const p of f){ p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .4; if (p.y > h){ p.y = -5; p.x = Math.random()*w; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); } requestAnimationFrame(t); })(); })();
+fetch("data.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => { D = d; render(); if (!S.seenIntro) showIntro(); else if (!S.acceptedRules) showRules(); })
+  .catch(() => { $("tokens").textContent = "Die Rätsel konnten nicht geladen werden. Bitte lade die Seite neu."; });
+</script></body></html>

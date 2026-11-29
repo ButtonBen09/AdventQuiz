@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Admin</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<main id="app"></main>
+<script src="lib.js"></script>
+<script>
+const DKEY = "weihnachtsraetsel-admin-draft";
+const DEFAULT = { startDate:"2026-12-01", hintEveryDays:3, introTitle:"Eine Nachricht für dich", intro:["Hier kommt deine Einleitung.","Noch ein Absatz."], rulesTitle:"Die Regeln",
+  rules:["Es gibt drei Rätsel. Jedes versteckt einen Code.","Gib einen gefundenen Code oben ein. Die Reihenfolge ist egal.","Alle paar Tage darfst du einen Hinweis anfordern – und selbst wählen, für welches Rätsel.","Aufgedeckte Hinweise bleiben sichtbar und lassen sich nicht zurücknehmen.","Groß- und Kleinschreibung ist beim Code egal."],
+  puzzles:[1,2,3].map(n => ({ id:"p" + n, active:n === 1, title:"Brief " + n, teaser:"Kurzer Satz zum Rätsel.", code:"", rewardTitle:"Belohnung " + n, rewardText:"Hier steht, was sie bekommt.", hints:["Hinweis 1","Hinweis 2","Hinweis 3"] })) };
+let A; try { A = JSON.parse(localStorage.getItem(DKEY)) || DEFAULT; } catch(e){ A = DEFAULT; }
+const paras = s => s.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean), lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+function download(name, text){ const a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type:"application/json" })); a.download = name; document.body.append(a); a.click(); a.remove(); }
+function draw(){
+  const root = $("app"); root.replaceChildren(); root.append(el("h1", null, "Admin"), el("p", "sub", "Entwurf wird nur in diesem Browser gespeichert. Live geht es erst, wenn du data.json bei GitHub hochlädst."));
+  const F = {};
+  function add(par, k, label, val, rows){ const l = el("label", "f", label), i = el(rows ? "textarea" : "input"); if (rows) i.rows = rows; else i.type = "text"; i.value = val; l.append(i); par.append(l); F[k] = i; }
+  function chk(par, k, label, val){ const l = el("label", "f chk"), i = el("input"); i.type = "checkbox"; i.checked = !!val; l.append(i, label); par.append(l); F[k] = i; }
+  const g = el("fieldset"); g.append(el("legend", null, "Allgemein"));
+  add(g, "start", "Startdatum (JJJJ-MM-TT) – ab dann gibt es den ersten Hinweis. Später nicht mehr ändern.", A.startDate); add(g, "every", "Neuer Hinweis alle … Tage", String(A.hintEveryDays));
+  add(g, "it", "Titel der Einleitung", A.introTitle); add(g, "intro", "Einleitung (Absätze durch Leerzeile trennen)", A.intro.join("\n\n"), 7);
+  add(g, "rt", "Titel der Regeln", A.rulesTitle); add(g, "rules", "Regeln (eine pro Zeile)", A.rules.join("\n"), 6); root.append(g);
+  A.puzzles.forEach((p, i) => { const fs = el("fieldset"); fs.append(el("legend", null, "Rätsel " + (i + 1) + " (ID " + p.id + ")"));
+    chk(fs, "a" + i, "Freigeschaltet (sonst verschwommen und ohne Inhalt in data.json)", p.active);
+    add(fs, "t" + i, "Titel", p.title); add(fs, "s" + i, "Kurzbeschreibung", p.teaser); add(fs, "c" + i, "Gültiger Code (mind. 6 Zeichen; bei gelösten Rätseln nie ändern)", p.code);
+    add(fs, "rt" + i, "Belohnung: Überschrift", p.rewardTitle); add(fs, "rx" + i, "Belohnung: Text", p.rewardText, 3); add(fs, "h" + i, "Hinweise (einer pro Zeile)", p.hints.join("\n"), 4); root.append(fs); });
+  function collect(){ return { startDate:F.start.value.trim(), hintEveryDays:Math.max(1, parseInt(F.every.value, 10) || 3), introTitle:F.it.value, intro:paras(F.intro.value), rulesTitle:F.rt.value, rules:lines(F.rules.value),
+    puzzles:A.puzzles.map((p, i) => ({ id:p.id, active:F["a" + i].checked, title:F["t" + i].value, teaser:F["s" + i].value, code:F["c" + i].value.trim(), rewardTitle:F["rt" + i].value, rewardText:F["rx" + i].value, hints:lines(F["h" + i].value) })) }; }
+  const msg = el("p", "sub"); const bar = el("div", "bar");
+  const mk = (t, fn, cls) => { const b = el("button", cls, t); b.type = "button"; b.addEventListener("click", fn); bar.append(b); };
+  mk("Entwurf speichern", () => { A = collect(); localStorage.setItem(DKEY, JSON.stringify(A)); msg.className = "sub ok"; msg.textContent = "Entwurf gespeichert."; });
+  mk("data.json erzeugen und herunterladen", async () => { A = collect(); localStorage.setItem(DKEY, JSON.stringify(A)); msg.className = "sub err";
+    const pz = []; for (const p of A.puzzles) { if (!p.active) { pz.push({ id:p.id, active:false }); continue; }
+      const c = norm(p.code); if (c.length < 6) { msg.textContent = "Rätsel " + p.id + ": Der Code braucht mindestens 6 Zeichen (ohne Leerzeichen/Bindestriche)."; return; }
+      pz.push({ id:p.id, active:true, title:p.title, teaser:p.teaser, hints:p.hints, codeHash:await sha(c), reward:await encrypt(c, { title:p.rewardTitle, text:p.rewardText }) }); }
+    const { startDate, hintEveryDays, introTitle, intro, rulesTitle, rules } = A; download("data.json", JSON.stringify({ startDate, hintEveryDays, introTitle, intro, rulesTitle, rules, puzzles:pz }, null, 1));
+    msg.className = "sub ok"; msg.textContent = "data.json heruntergeladen. Lade sie jetzt bei GitHub hoch (ersetzt die alte Datei)."; }, "primary");
+  mk("Backup exportieren", () => { A = collect(); download("admin-backup.json", JSON.stringify(A, null, 1)); });
+  const imp = el("input"); imp.type = "file"; imp.accept = "application/json"; imp.hidden = true;
+  imp.addEventListener("change", async () => { try { A = JSON.parse(await imp.files[0].text()); localStorage.setItem(DKEY, JSON.stringify(A)); draw(); } catch(e){ msg.className = "sub err"; msg.textContent = "Backup konnte nicht gelesen werden."; } });
+  mk("Backup importieren", () => imp.click()); root.append(bar, imp, msg);
+}
+draw();
+</script></body></html>

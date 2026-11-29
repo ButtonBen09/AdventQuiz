@@ -1,0 +1,44 @@
+{
+ "startDate": "2026-12-01",
+ "hintEveryDays": 3,
+ "introTitle": "Eine Nachricht für dich",
+ "intro": [
+  "Hier kommt deine Einleitung. Schreib hier deinen eigenen Text hin.",
+  "Zum Beispiel: Warum es dieses Rätsel gibt und was am Ende auf sie wartet."
+ ],
+ "rulesTitle": "Die Regeln",
+ "rules": [
+  "Es gibt drei Rätsel. Jedes versteckt einen Code.",
+  "Gib einen gefundenen Code oben ein. Die Reihenfolge ist egal.",
+  "Alle paar Tage darfst du einen Hinweis anfordern – und selbst wählen, für welches Rätsel.",
+  "Aufgedeckte Hinweise bleiben sichtbar und lassen sich nicht zurücknehmen.",
+  "Groß- und Kleinschreibung ist beim Code egal."
+ ],
+ "puzzles": [
+  {
+   "id": "p1",
+   "active": true,
+   "title": "Der erste Brief",
+   "teaser": "Ein kurzer Satz über das Rätsel.",
+   "hints": [
+    "Hinweis 1 zu Rätsel 1",
+    "Hinweis 2 zu Rätsel 1",
+    "Hinweis 3 zu Rätsel 1"
+   ],
+   "codeHash": "5fdf3f24010f492e48fb44491008578552c61cce972384496790538efd7047b3",
+   "reward": {
+    "salt": "e5bxwU0uQC5tJWTLH+i6Xg==",
+    "iv": "xPRlQZosC8E/KOok",
+    "ct": "Evo30w+18evnpbB5sRQGnSi0qLCdXF/1QTE/F61ruGgtSIMXUhyqpU4BfL2BLUTR+GNjBpMjXsIM+LkwEZKdBZ5CAlkf/yrUtK8nvqM="
+   }
+  },
+  {
+   "id": "p2",
+   "active": false
+  },
+  {
+   "id": "p3",
+   "active": false
+  }
+ ]
+}
