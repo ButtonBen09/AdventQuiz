@@ -22,13 +22,14 @@
    "hints": [
     "Alle Wege führen nach Rom",
     "Denk ein paar Schritte weiter",
-    "zirm, zmhm, zmgm"
+    "zirm, zmhm, zmgm",
+    "test"
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "oQAZAAkPyPDH5kuvIS5/Ig==",
-    "iv": "0XzvK57Je/7vMrdQ",
-    "ct": "MDYABwfBQ5HiR5w94LKkSwW06XB4g4XetoG1RJG26KYZTrAVtc4tv/phzLx7jbLYh8sYRZ7P2gBycoGxKqliiL2zVNzptbIKH6hTYSvwD4OeNbJDqzpEJBfsnDzyexER9XLu9RUbyaA24Sits8idLSCFaHIjznTE/trNWe0l6l7MQ6i+nnHBwJSQAyXiJsnPZHPPNXU="
+    "salt": "7bmREKig4CUT7paMPoen7w==",
+    "iv": "89ciP+Pddvg52xq7",
+    "ct": "tqzkh88Ih6M80Rv4x0KaNGYSFUkm07VEfdaFLD367Gd20tWbAtm+dG+cPUn2aD9ty5jpaWvw5qyMWcN5FcVJLD72Mrx5oGb97GHXh15K9ANr/FgFa5+8xp8lhkOybuPQtrHGV/CpwNdOGIH4Oh9Szn4cRcrV/2hFElVGEeZzKFUAmsA659K2d2TkEygzBbBUHc9hVoY="
    }
   },
   {
