@@ -27,14 +27,27 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "WwliRX3DaT02LHT0WByl4w==",
-    "iv": "lzbyleTOZqB/S/qK",
-    "ct": "qjqDLzUNoIJKptheStyWj6csBa4w5VF9HFTMLWxwXkG1CISy48Zn+tRc40rrG4Op8hBeDmn6RxfIjVnQ/wcneWg1bisiNoAEDBBh3H1rdDjA5J6xrxJbGXYCCpiVFx0/bV2TerzlchtsCcxTP5FaRsHe8lnBdDsYINxcQXBDZukxCejPKrfnAWaYngAFR5eEB5iY410="
+    "salt": "8SQaONFwJ/hPOJdtEmL5pA==",
+    "iv": "2yavkjsBl1NHbP6p",
+    "ct": "Dy5qiTR+k9m4lwm//H00E+7BiSVrc1JsgJKvEDPv5TEW5ePN0JcehgXWOIGXyCGUJE6i3M6YhTFq776sCNgTfa+hpEwIIzmkg4q/vlVkv3k79HKN8t0xtRHGVX0oLnVhzkPLAS/fzOBWJaNJmrh1e7S37Svs9KuGPNn4w1evUeDu7tQFrBkeooQB6IwIGuf5loRRd3o="
    }
   },
   {
    "id": "p2",
-   "active": false
+   "active": true,
+   "title": "Brief 2",
+   "teaser": "Kurzer Satz zum Rätsel.",
+   "hints": [
+    "Hinweis 1",
+    "Hinweis 2",
+    "Hinweis 3"
+   ],
+   "codeHash": "0f957f18071aba5b358d604969db5d2b1ee76091f2a0f6188d9e6c2bf57d34ba",
+   "reward": {
+    "salt": "I+vAUYBSwq4IYQx9WxLeqA==",
+    "iv": "TxR1yYiTFhFczIrv",
+    "ct": "kmlfEh4wlsAbx0IdjXtdoqG+zsCSpOyLwDj4DAWplgVNQkCxbxoQl6RHnSSphYtj26kO/8km/4Yu6um+pqzA3D35RCDpE6+xjmhPDKw="
+   }
   },
   {
    "id": "p3",
