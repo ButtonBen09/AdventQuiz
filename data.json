@@ -1,5 +1,5 @@
 {
- "startDate": "2026-12-01",
+ "startDate": "2026-12-03",
  "hintEveryDays": 2,
  "introTitle": "Liebe Lisa!",
  "intro": [
@@ -26,9 +26,9 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "8lRmMLjF2Mgg9ap59STUDQ==",
-    "iv": "j8tpJx6W2A6dRl9J",
-    "ct": "XbS2tVezdkHlBt55u6xY4e71hiu2/Jbne1nghLDCELA88jdf8evHIH9juQUw0LMFGLQDsV9YqdIqOrB7O4aMUUtHFKSqZGos+0UI5k7Rz+e4XJ+XVxnZL+aytmvFVzQOeLG9CI2M9Ch0fErb9lXUBOYuGc8dgNtD0jJjds0INfBE/+vpXmr+KTQw29iqutXsycAngIZbPtwK0lg7IRmQr8LR4mirjN1saGA2pnX0Fqog8gRdXU/nPBwYm8MUAQ=="
+    "salt": "q3+T11ojuGC2ynV9kGqbxg==",
+    "iv": "LwNIoEZnYVuiKii4",
+    "ct": "OqtdcTySl8PeqFJiajNpV4dUhhqP3SQAMypGCtN2pnGjldVXp7zmbMsFANqbVfw3khaQXheYnsVtvdes/AHej98p3zxP9wB+o8oKywvIKgxfV9Oqn+TaIMedxW+fopdu5HLL2vWuqbu9Wlwv3exzxn2V9YWTDM2xMrDF1LYoO35sA2SrZSNFwbdZDjVMToDQ9QFPA0y8e1hw7oqExhox8HlDklvbDzP4LPZiincztRxSOLNjPaD84O51iV+r6A=="
    }
   },
   {
