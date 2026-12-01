@@ -3,8 +3,8 @@
  "hintEveryDays": 3,
  "introTitle": "Liebe Lisa!",
  "intro": [
-  "Erstmals frohe vor Weihnachtszeit!\nDu wunderst dich womöglich gerade, was ich vor habe…\nTut mir leid, aber du bekommst dieses Jahr keinen Adventskalender, stattdessen vordere ich dich zu einer kleinen Schnitzeljagd heraus!",
-  "Du bekommst von mir im laufe der Weihnachtszeit 3 Rätsel, jedes dieser 3 Rätsel wird, wenn korrekt gelöst zu einem code führen, welcher anschließend auf der Website eingelöst werden kann. Die Rätsel haben einen Informationstechnischen Hintergrund, sind trotzdem natürlich für jeden lösbar. Trotzdem sind sie nicht trivial (hoffentlich). falls du bei einem Rätsel nicht vorankommst, lohnt sich ein Blick auf die Website, diese enthüllt Hinweise von Zeit zu Zeit.",
+  "Erstmals frohe vor Weihnachtszeit!\nDu wunderst dich womöglich gerade, was ich vor habe…\nTut mir leid, aber du bekommst dieses Jahr keinen Adventskalender, stattdessen fordere ich dich zu einer kleinen Schnitzeljagd heraus!",
+  "Du bekommst von mir im laufe der Weihnachtszeit 3 Rätsel, jedes dieser 3 Rätsel wird, wenn korrekt gelöst zu einem code führen, welcher anschließend hier eingelöst werden kann. Die Rätsel haben einen Informationstechnischen Hintergrund, sind aber natürlich für jeden lösbar. Trotzdem sind sie nicht trivial (hoffentlich). Falls du bei einem Rätsel nicht vorankommst, lohnt sich ein Blick auf die Website, diese enthüllt Hinweise von Zeit zu Zeit.",
   "Viel Erfolg!"
  ],
  "rulesTitle": "Rules:",
@@ -26,9 +26,9 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "uDc0OdKPFystim7uCpB/tA==",
-    "iv": "LY7W6hnf6RI+Ll/v",
-    "ct": "b7Cx9k5WXZcdXyr8OusjWC4ybNZokEacO4T/jwKQBLuM6e4md8EOKHccWP7YXh8iXyrIocKNQK7f21yrQosyhBW+FB2c2n7icfEkOCHi2KSrz0E7hq6vhABm3VxAqeC0RmC5aIPD/d16xaGTGt8/xvE78g6F/rbQbnQXzeHH8Z7YUfwXNEeHDrRLhj2Eft8uaMvImwwmwOafYoamxCV0Y84cQPBm4Dc8Li8fduMP9cNP1thYWP+C/KazkhC8Eg=="
+    "salt": "28yjOszfKtNQ6j1Xo0cc0Q==",
+    "iv": "UKBV4R1VflEpAZAO",
+    "ct": "GW8dQf6LWkBhw/KRoF8VqryUEcwwN7TnpWM8Exl8FUzqd3d9Kgdr+ndBEhD3faGI395RO3Z74TySXy9ZvkahXynmM6nSOqbWvdQLKCbJgcn/SnuDlUZCOOTksaS+pxJ6JaV65BKX6uuAqFMD1BBzmQZBR7B2iXQR6r3VSUxqKzz9Rrdho4Ro+iELnut3DX8s0sEQniexlRQ8qy8SVkgXggyUrG6VY29CP2er3CKelEYEqu5hEx6oT3tep/xPJA=="
    }
   },
   {
