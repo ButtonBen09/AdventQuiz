@@ -1,6 +1,6 @@
 {
  "startDate": "2026-12-01",
- "hintEveryDays": 3,
+ "hintEveryDays": 2,
  "introTitle": "Liebe Lisa!",
  "intro": [
   "Erstmals frohe vor Weihnachtszeit!\nDu wunderst dich womöglich gerade, was ich vor habe…\nTut mir leid, aber du bekommst dieses Jahr keinen Adventskalender, stattdessen fordere ich dich zu einer kleinen Schnitzeljagd heraus!",
@@ -26,9 +26,9 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "28yjOszfKtNQ6j1Xo0cc0Q==",
-    "iv": "UKBV4R1VflEpAZAO",
-    "ct": "GW8dQf6LWkBhw/KRoF8VqryUEcwwN7TnpWM8Exl8FUzqd3d9Kgdr+ndBEhD3faGI395RO3Z74TySXy9ZvkahXynmM6nSOqbWvdQLKCbJgcn/SnuDlUZCOOTksaS+pxJ6JaV65BKX6uuAqFMD1BBzmQZBR7B2iXQR6r3VSUxqKzz9Rrdho4Ro+iELnut3DX8s0sEQniexlRQ8qy8SVkgXggyUrG6VY29CP2er3CKelEYEqu5hEx6oT3tep/xPJA=="
+    "salt": "8lRmMLjF2Mgg9ap59STUDQ==",
+    "iv": "j8tpJx6W2A6dRl9J",
+    "ct": "XbS2tVezdkHlBt55u6xY4e71hiu2/Jbne1nghLDCELA88jdf8evHIH9juQUw0LMFGLQDsV9YqdIqOrB7O4aMUUtHFKSqZGos+0UI5k7Rz+e4XJ+XVxnZL+aytmvFVzQOeLG9CI2M9Ch0fErb9lXUBOYuGc8dgNtD0jJjds0INfBE/+vpXmr+KTQw29iqutXsycAngIZbPtwK0lg7IRmQr8LR4mirjN1saGA2pnX0Fqog8gRdXU/nPBwYm8MUAQ=="
    }
   },
   {
