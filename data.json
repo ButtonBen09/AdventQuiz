@@ -26,27 +26,14 @@
    ],
    "codeHash": "eea9f8d38ab1af6a90c0548e7cd885407d88f82064414c428b191bf8098979d4",
    "reward": {
-    "salt": "KKzdMxh7Hc8grqlSEaQDwg==",
-    "iv": "dltMdBedKNMIBFH0",
-    "ct": "qvX+uAtIqNdP+h9IW3nxd8IHNB4JqOUR+pwRM5MsBkyVQKhUI3iXTqNwgr+pyxBDYe/Y/HXM+2a3Nk3t+Qb8MXdVqcHVW0NcRzKqwrfQH2QND7gX+7+dfL6pIRKLpZCAL/bB48FdWjyKr5EsnUEXKQu5Sb4l92GRYbZ6QkhWF1Ktd8kR+g4rIQtN7PZaR1zqK8ZgOpdrNCLhloGh4d11lv6c+2BU1NYPOFwk1PgpCA/OexKvCZUdxsRQVPVubg=="
+    "salt": "OdfhYn4ydGo823JVxyB2kg==",
+    "iv": "amR4hwesBNFplE4A",
+    "ct": "dtqmkZEX0UTDCqP3DFXqXn90AlVYI73TY45jpzaPf+uwZ0kx2DOHgPtZSacZ72pVZuigj7GfEqNLjRU8A+aEle3iOyEDVobSrwuMdNdfyeH1PL/JECC8D56zdGIgds7/kS/P4Q3PM3lw7PxrCE2bloF3foi2c+PU1Lf3LXwp08iGN7bONxMlbF3AYytG2Qm2EMUvF8bM/6VFfpYzyLVquULz9G4lnTm/5J6J9sBUccaujkbeF1KsAw/LDTKrIg=="
    }
   },
   {
    "id": "p2",
-   "active": true,
-   "title": "thread of fate",
-   "teaser": "Wer gierig ist, dem wird sich das Rätsel für immer verschließen!",
-   "hints": [
-    "Gemeinsam ergibt sich Ordnung.",
-    "Das band des Schicksals windet sich um dich.",
-    "⌀ 4cm vom ziel entfernt"
-   ],
-   "codeHash": "d07ae2851d6689b0af27beb86061ee4787e98ecc368d2afdb082e2de59a3cadb",
-   "reward": {
-    "salt": "At8i2ILxNhx5ByF0kTv9fg==",
-    "iv": "HWH9GblwjfL4A8Mp",
-    "ct": "YNZ5GiiZnuA01qlVA7J6E6hYsI5SK3sZT8Ym79fi+xFDq5HKmGg+ChHzd+4MPdpMActHR4njoWEoM/fwUvS9DF9pYHXYQ+Ld7aQuL/WAtXq7raykbH9wz0dxGogMYplmoX1q+vZURLDzX898EcH0SmVJoGb/yA/Zmso/xpSwhIV1LNk32JIvF45D4XCZLC/EgZQtYVzFVkoXreix0zNYG03/xc8W"
-   }
+   "active": false
   },
   {
    "id": "p3",
